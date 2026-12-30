@@ -1,0 +1,7 @@
+{{ define "main" }}
+<main id="main" class="reading"><article class="sheet"><h1>隨機</h1><p>正在抽一篇貼文⋯⋯</p>
+{{ with site.GetPage "/posts" }}<p><a href="{{ .RelPermalink }}">沒有反應的話，從歷年貼文挑一篇</a></p>{{ end }}
+{{- $u := slice }}{{ range where site.RegularPages "Section" "posts" }}{{ $u = $u | append .RelPermalink }}{{ end }}
+<script>const u={{ $u }};if(u.length)location.replace(u[Math.floor(Math.random()*u.length)]);</script>
+</article></main>
+{{ end }}

@@ -1,0 +1,8 @@
+<article class="sheet">
+<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+<h2 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+{{- /* 有放 <!--more--> 的長文只顯示前段；短文直接顯示全文 */ -}}
+{{ $cut := in .RawContent "<!--more-->" }}
+<div class="body">{{ if $cut }}{{ partial "cjk.html" .Summary }}<p><a href="{{ .RelPermalink }}">繼續讀：{{ .Title }}</a></p>{{ else }}{{ partial "cjk.html" .Content }}{{ end }}</div>
+{{ partial "tags.html" . }}
+</article>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}｜{{ site.Title }}{{ end }}</title>
+{{- $desc := .Description | default (partial "cjk.html" .Summary | plainify | htmlUnescape | truncate 110) | default site.Params.description }}
+{{- if .IsHome }}{{ $desc = site.Params.description }}{{ end }}
+{{ with $desc }}<meta name="description" content="{{ . }}">{{ end }}
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ if eq .Section "posts" }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with $desc }}<meta property="og:description" content="{{ . }}">{{ end }}
+{{ with .Resources.ByType "image" }}<meta property="og:image" content="{{ (index . 0).Permalink }}">{{ end }}
+{{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
+{{ if site.Params.googleFonts | default true }}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap">{{ end }}
+{{ with resources.Get "css/techo.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+{{ with resources.Get "css/custom.css" }}<link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">{{ end }}
+{{ if hugo.IsProduction }}{{ partial "google_analytics.html" . }}{{ end }}
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap">
+<a class="site" href="{{ site.Home.RelPermalink }}">{{ site.Params.label | default site.Title }}</a>
+<nav aria-label="主選單">{{ $p := . }}{{ range site.Menus.main }}<a href="{{ .URL }}"{{ if $p.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}</nav>
+</div></header>
+{{ block "main" . }}{{ end }}
+<footer class="bottom"><div class="wrap">
+<span>© {{ now.Year }} {{ site.Params.author | default site.Title }}</span>
+<span class="links">{{ with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS 訂閱</a>{{ end }}{{ with site.Params.github }}<a href="{{ . }}">GitHub</a>{{ end }}{{ with site.Params.email }}<a href="mailto:{{ . }}">寫信給我</a>{{ end }}</span>
+</div></footer>
+</body>
+</html>

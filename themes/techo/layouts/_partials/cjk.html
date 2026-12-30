@@ -1,0 +1,18 @@
+{{- /*
+  1. ==螢光筆== 由這裡轉成 <mark>（不要另外開 Hugo 的 mark 擴充，中文標點旁會配錯對）。
+  2. Markdown 遇到「中文標點 + ** + 中文字」認不出粗體，或把前後配錯，所以有粗體的那一行會重新配對。
+  程式碼與網址裡的符號不處理。
+*/ -}}
+{{- $h := string . -}}
+{{- $keep := findRE `(?s)<pre.*?</pre>|<code.*?</code>|<[^>]*(?:==|\*\*)[^>]*>` $h -}}
+{{- range $i, $c := $keep }}{{ $h = strings.Replace $h $c (printf "@@techo-%d@@" $i) 1 }}{{ end -}}
+{{- $h = replaceRE `==([^\s=](?:.*?[^\s=])??)==` "<mark>$1</mark>" $h -}}
+{{- range findRE `[^\n]*(?:\*\*|<strong>)[^\n]*` $h -}}
+  {{- if eq (strings.Count "<strong>" .) (strings.Count "</strong>" .) -}}
+    {{- $line := replaceRE `</?strong>` "**" . -}}
+    {{- $line = replaceRE `\*\*([^\s*](?:.*?[^\s*])??)\*\*` "<strong>$1</strong>" $line -}}
+    {{- $h = strings.Replace $h . $line 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- range $i, $c := $keep }}{{ $h = strings.Replace $h (printf "@@techo-%d@@" $i) $c 1 }}{{ end -}}
+{{- return (safeHTML $h) -}}

@@ -1,0 +1,4 @@
+name = "techo 手帳"
+license = "MIT"
+description = "方格紙、螢光筆與重點框。給常寫短文的繁體中文部落格。"
+min_version = "0.151.0"

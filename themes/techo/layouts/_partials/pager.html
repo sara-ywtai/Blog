@@ -1,0 +1,5 @@
+{{ if gt .TotalPages 1 }}<nav class="pager" aria-label="分頁">
+{{ with .Next }}<a href="{{ .URL }}">看更早的貼文</a>{{ end }}
+<span>第 {{ .PageNumber }} 頁，共 {{ .TotalPages }} 頁</span>
+{{ with .Prev }}<a href="{{ .URL }}">看更新的貼文</a>{{ end }}
+</nav>{{ end }}

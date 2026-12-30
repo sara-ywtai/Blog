@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{- $post := eq .Section "posts" }}
+{{- $n := len (findRE `(?i)<h2[\s>]` .Content) }}
+{{- $toc := ge $n (site.Params.tocMinHeadings | default 3) }}
+{{- if isset .Params "toc" }}{{ $toc = .Params.toc }}{{ end }}
+{{- if and (not $post) (not (isset .Params "toc")) }}{{ $toc = false }}{{ end }}
+<main id="main" class="reading"><article class="sheet{{ if $toc }} numbered{{ end }}">
+{{ if not .Date.IsZero }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ if gt (.Lastmod.Format "20060102") (.Date.Format "20060102") }}　{{ .Lastmod.Format "2006.01.02" }} 更新{{ end }}{{ if $post }}　約 {{ .ReadingTime }} 分鐘{{ end }}</p>{{ end }}
+<h1>{{ .Title }}</h1>
+{{- if $toc }}{{ if in .RawContent "<!--more-->" }}
+<div class="body">{{ partial "cjk.html" .Summary }}</div>{{ partial "toc.html" . }}<div class="body">{{ partial "cjk.html" .ContentWithoutSummary }}</div>
+{{- else }}{{ partial "toc.html" . }}<div class="body">{{ partial "cjk.html" .Content }}</div>{{ end }}
+{{- else }}<div class="body">{{ partial "cjk.html" .Content }}</div>{{ end }}
+{{ if $post }}
+{{ with first 2 (site.RegularPages.Related .) }}<nav class="related" aria-label="延伸閱讀"><span>延伸閱讀</span>{{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</nav>{{ end }}
+{{ partial "tags.html" . }}
+{{ if or .PrevInSection .NextInSection }}<nav class="prevnext" aria-label="上下篇">{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">上一篇：{{ .Title }}</a>{{ end }}{{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}">下一篇：{{ .Title }}</a>{{ end }}</nav>{{ end }}
+{{ end }}
+</article></main>
+{{ end }}

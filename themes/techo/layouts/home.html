@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="wrap columns">
+<main id="main" class="stream">
+<h1 class="sr">{{ site.Title }}的貼文</h1>
+{{- $pages := where site.RegularPages "Section" "posts" }}
+{{- $pag := .Paginate $pages (site.Params.postsPerPage | default 10) }}
+{{ range $pag.Pages }}{{ partial "stream-item.html" . }}{{ else }}<article class="sheet"><p>還沒有貼文。用 <code>hugo new posts/first.md</code> 寫第一篇吧。</p></article>{{ end }}
+{{ partial "pager.html" $pag }}
+</main>
+{{ partial "sidebar.html" . }}
+</div>
+{{ end }}
