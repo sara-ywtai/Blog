@@ -1,0 +1,6 @@
+<aside class="side" aria-label="側欄">
+{{ with site.Params.intro }}<section><h2>{{ .title }}</h2><p>{{ .text }}</p></section>{{ end }}
+{{ with site.GetPage "/now" }}{{ if .Description }}<section><h2>近況</h2><p>{{ .Description }}</p><a href="{{ .RelPermalink }}">看完整近況</a></section>{{ end }}{{ end }}
+<section><h2>最近貼文</h2>{{ range first 5 (where site.RegularPages "Section" "posts") }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</section>
+<section><h2>隨便看看</h2>{{ with site.GetPage "/random" }}<a href="{{ .RelPermalink }}">抽一篇貼文</a>{{ end }}{{ with site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">照年份看全部</a>{{ end }}{{ if site.Taxonomies.tags }}{{ with site.GetPage "/tags" }}<a href="{{ .RelPermalink }}">照標籤看</a>{{ end }}{{ end }}</section>
+</aside>

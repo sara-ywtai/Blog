@@ -1,31 +1,8 @@
 ---
 title: "免費IFRS S1 S2 學習資源分享與心得"
-# weight: 1
-# aliases: ["/first"]
-# author: ["Me", "You"] # multiple authors
-showToc: true
-TocOpen: false
+date: 2026-08-28
+tags: []
 draft: false
-hidemeta: false
-comments: false
-canonicalURL: "https://canonical.url/to/page"
-disableHLJS: true # to disable highlightjs
-disableShare: true
-disableHLJS: false
-hideSummary: false
-searchHidden: true
-ShowReadingTime: false
-ShowBreadCrumbs: false
-ShowPostNavLinks: false
-ShowWordCount: false
-ShowRssButtonInSectionTermList: false
-UseHugoToc: true
-cover:
-    image: "<image path/url>" # image path/url
-    alt: "<alt text>" # alt text
-    caption: "<text>" # display caption under cover
-    relative: false # when using page bundles set this to true
-    hidden: true # only hide on current single page
 ---
 花了約4小時完成 IFRS S1、S2 永續揭露準則目前所有的線上學習模組，讓我對永續報導有更系統性的理解。
 
@@ -41,4 +18,4 @@ cover:
 
 推薦前三個模組給關注永續領域的夥伴們！
 
- 免費線上學習模組連結：https://www.ifrs.org/sustainability/knowledge-hub/courses/
+ 免費線上學習模組連結：<https://www.ifrs.org/sustainability/knowledge-hub/courses/>

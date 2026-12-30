@@ -1,0 +1,6 @@
+{{ define "main" }}
+<main id="main" class="reading"><article class="sheet"><h1>標籤：{{ .Title }}</h1>
+<p class="meta">共 {{ len .Pages }} 篇　<a href="{{ (site.GetPage "/tags").RelPermalink }}">所有標籤</a></p>
+{{ partial "list.html" .Pages }}
+</article></main>
+{{ end }}

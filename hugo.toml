@@ -1,0 +1,62 @@
+baseURL = "https://sara-ywtai.github.io/Blog/"
+title = "Sara's Blog"
+defaultContentLanguage = "zh-hant"
+timeZone = "Asia/Taipei"
+theme = "techo"
+hasCJKLanguage = true
+enableEmoji = true
+enableRobotsTXT = true
+
+[languages.zh-hant]
+  weight = 1
+
+[services.googleAnalytics]
+  ID = "G-XQBSE3JF2H"
+
+[params]
+  label = "🦒 Sara's Blog"          # 頁首顯示的站名
+  description = "Notes for Patents and Daily Life"
+  author = "Sara"
+  github = "https://github.com/sara-ywtai"
+  email = ""                       # 填了頁尾才會出現「寫信給我」
+  postsPerPage = 10
+  tocMinHeadings = 3               # 幾個 ## 標題以上才自動出現目次
+  [params.intro]                   # 首頁側欄的自我介紹
+    title = "Hi there 👋"
+    text = "notes and diaries"
+
+[taxonomies]
+  tag = "tags"
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html"]
+  taxonomy = ["html"]
+  term = ["html", "rss"]
+
+[markup.goldmark.renderer]
+  unsafe = true                    # 允許在 Markdown 裡寫 HTML
+[markup.goldmark.extensions.footnote]
+  enableAutoIDPrefix = true        # 首頁同時顯示多篇時，註腳不會互相衝突
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+[markup.highlight]
+  style = "nord"                   # 程式碼配色
+
+[related]                          # 延伸閱讀：標籤相同的文章
+  includeNewer = true
+  threshold = 50
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+
+# 之後寫了 content/now.md、content/notes/ 等頁面，照這個格式加進選單
+[[menus.main]]
+  name = "貼文"
+  pageRef = "/"
+  weight = 1
+[[menus.main]]
+  name = "歷年"
+  pageRef = "/posts"
+  weight = 2

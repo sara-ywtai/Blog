@@ -1,0 +1,7 @@
+{{ define "main" }}
+<main id="main" class="reading"><article class="sheet"><h1>{{ .Title }}</h1>
+{{ with .Content }}<div class="body">{{ partial "cjk.html" . }}</div>{{ end }}
+{{ if eq .Section "posts" }}<p class="meta">共 {{ len .RegularPages }} 篇</p>{{ range .RegularPages.GroupByDate "2006" }}<h2 class="year">{{ .Key }} 年</h2>{{ partial "list.html" .Pages }}{{ end }}
+{{ else }}{{ partial "list-plain.html" .Pages.ByTitle }}{{ end }}
+</article></main>
+{{ end }}
