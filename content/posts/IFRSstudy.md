@@ -1,6 +1,7 @@
 ---
 title: "免費IFRS S1 S2 學習資源分享與心得"
-date: 2026-08-28
+date: 2025-10-18
+aliases: ["/posts/page1/"]
 tags: []
 draft: false
 ---
